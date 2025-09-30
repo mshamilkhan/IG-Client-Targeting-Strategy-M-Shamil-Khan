@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Black Theme Client Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Core Minimal Black Theme */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Pure Black Background */
+            color: #FAFAFA; /* Near-White Text */
+        }
+        .header-bg {
+             background-color: rgba(10, 10, 10, 0.9); /* Deep gray for sticky header */
+             border-bottom: 1px solid #1A1A1A;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #4C96C7; /* Accent Blue */
+            transition: width 0.3s ease;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #4C96C7;
+        }
+        .nav-link.active:after, .nav-link:hover:after {
+            width: 100%;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+            color: #FAFAFA;
+            background-color: #1A1A1A;
+            border: 1px solid #292929;
+            box-shadow: none; /* Minimalist look */
+        }
+        .tab-btn.active {
+            background-color: #4C96C7;
+            color: #FFFFFF;
+            border-color: #4C96C7;
+        }
+        .card {
+            background-color: #1A1A1A; /* Minimal Dark Surface */
+            border-radius: 0.5rem; /* Slightly reduced rounding */
+            box-shadow: none; /* No heavy shadows */
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            border: 1px solid #292929; /* Subtle border for separation */
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: #4C96C7; /* Highlight on hover */
+            box-shadow: 0 0 10px rgba(76, 150, 199, 0.2);
+        }
+        .icon-container {
+            display: inline-block;
+            width: 32px;
+            height: 32px;
+            color: #4C96C7; /* Accent color for icons */
+        }
+        .process-step.active {
+            border-color: #4C96C7;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(76, 150, 199, 0.4);
+        }
+        .process-line {
+            background-color: #292929;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .visual-block {
+            padding: 1rem;
+            border: 1px solid #292929;
+            border-radius: 0.5rem;
+            background-color: #121212;
+            min-height: 120px;
+        }
+         @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="header-bg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-white">M Shamil Khan - IG Client Hunting</h1>
+            <div id="nav-links" class="hidden md:flex space-x-4 text-gray-400 font-medium">
+                <a class="nav-link active" data-target="foundation">Foundation</a>
+                <a class="nav-link" data-target="targeting">Targeting Strategy</a>
+                <a class="nav-link" data-target="inbound">Inbound Magnetism</a>
+                <a class="nav-link" data-target="outreach">Proactive Outreach</a>
+            </div>
+             <button id="mobile-menu-button" class="md:hidden focus:outline-none text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pt-2 pb-4 space-y-2 bg-[#1A1A1A]">
+            <a class="block nav-link active text-gray-400 hover:text-white" data-target="foundation">Foundation</a>
+            <a class="block nav-link text-gray-400 hover:text-white" data-target="targeting">Targeting Strategy</a>
+            <a class="block nav-link text-gray-400 hover:text-white" data-target="inbound">Inbound Magnetism</a>
+            <a class="block nav-link text-gray-400 hover:text-white" data-target="outreach">Proactive Outreach</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section id="foundation" class="page-section">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">The Foundation: Client-Ready Profile</h2>
+                <p class="max-w-3xl mx-auto text-gray-400">Essential elements you must have in place, with a strong focus on discoverability in the modern algorithm.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card p-6 text-center">
+                    <div class="icon-container mx-auto mb-4" id="icon-user"></div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Optimize Your Bio</h3>
+                    <p class="text-gray-400 text-sm">Clearly state who you help, what you achieve, and how they can work with you. Include a clear CTA to your link.</p>
+                </div>
+                 <div class="card p-6 text-center">
+                    <div class="icon-container mx-auto mb-4" id="icon-key"></div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Name & Username SEO</h3>
+                    <p class="text-gray-400 text-sm">Your **Username** and the **Name field** are critical for search. Include your main service keyword here (e.g., 'John | Content Strategist').</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="icon-container mx-auto mb-4" id="icon-lightbulb"></div>
+                    <h3 class="text-xl font-bold mb-2 text-white">SEO-Optimized Captions</h3>
+                    <p class="text-gray-400 text-sm">Treat captions like blog posts. Include relevant **long-tail keywords** your ideal client would search for to boost discoverability.</p>
+                </div>
+                <div class="card p-6 text-center">
+                    <div class="icon-container mx-auto mb-4" id="icon-trophy"></div>
+                    <h3 class="text-xl font-bold mb-2 text-white">Establish Authority</h3>
+                    <p class="text-gray-400 text-sm">Showcase results, share testimonials, and engage. Social proof builds the credibility needed for clients to invest in your services.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="targeting" class="page-section hidden mt-20">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Targeted Audience Strategy: The Geo-Targeting Flow for Retail</h2>
+                <p class="max-w-3xl mx-auto text-gray-400">Find **product-based businesses** (Apparel, Cosmetics, etc.) by narrowing your search to high-value local markets.</p>
+            </div>
+            
+            <div class="max-w-6xl mx-auto card p-8 space-y-10">
+                <!-- Step 1 & 2: Define Inputs -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Step 1: Niche Product Keywords -->
+                    <div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="icon-container" id="targeting-icon-key"></div>
+                            <h3 class="text-xl font-bold text-white">Step 1: Define Retail Niche Keywords</h3>
+                        </div>
+                        <div class="visual-block">
+                            <p class="text-sm font-medium text-gray-400 mb-2">Product-based searches (What they sell):</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-[#4C96C7] text-white text-xs font-semibold px-2 py-1 rounded-full">Apparel Boutique</span>
+                                <span class="bg-[#4C96C7] text-white text-xs font-semibold px-2 py-1 rounded-full">Handmade Jewelry</span>
+                                <span class="bg-[#4C96C7] text-white text-xs font-semibold px-2 py-1 rounded-full">Luxury Cosmetics</span>
+                                <span class="bg-[#4C96C7] text-white text-xs font-semibold px-2 py-1 rounded-full">Sunglasses Store</span>
+                                <span class="bg-[#4C96C7] text-white text-xs font-semibold px-2 py-1 rounded-full">Sneaker Reseller</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-3">List the specific types of retail businesses you want to acquire as clients.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Target Cities -->
+                    <div>
+                         <div class="flex items-center space-x-3 mb-4">
+                            <div class="icon-container" id="targeting-icon-location"></div>
+                            <h3 class="text-xl font-bold text-white">Step 2: Define High-Value Cities</h3>
+                        </div>
+                        <div class="visual-block">
+                            <p class="text-sm font-medium text-gray-400 mb-2">Location-based searches (Where high-spending clients are):</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white text-black text-xs font-semibold px-2 py-1 rounded-full">New York City</span>
+                                <span class="bg-white text-black text-xs font-semibold px-2 py-1 rounded-full">London</span>
+                                <span class="bg-white text-black text-xs font-semibold px-2 py-1 rounded-full">Dubai</span>
+                                <span class="bg-white text-black text-xs font-semibold px-2 py-1 rounded-full">Sydney</span>
+                                <span class="bg-white text-black text-xs font-semibold px-2 py-1 rounded-full">Miami, FL</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-3">Use specific cities, not regions, for hyper-local relevance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: The Merge Diagram -->
+                <div class="text-center my-6">
+                    <div class="icon-container inline-block mb-3" id="targeting-icon-arrow"></div>
+                    <h3 class="text-2xl font-bold text-[#4C96C7] mb-4">Step 3: The Merge ($$PRODUCT + CITY$$)</h3>
+                    <div class="flex justify-center items-center space-x-4 md:space-x-8">
+                        <div class="bg-[#1A1A1A] text-white p-3 rounded-md border border-[#4C96C7] text-sm md:text-base font-mono">Apparel Boutique</div>
+                        <div class="text-[#4C96C7] text-2xl font-bold">+</div>
+                        <div class="bg-[#1A1A1A] text-white p-3 rounded-md border border-white text-sm md:text-base font-mono">London</div>
+                        <div class="text-[#4C96C7] text-2xl font-bold">=</div>
+                        <div class="bg-[#4C96C7] text-black p-3 rounded-md text-sm md:text-base font-mono font-bold">Apparel Boutique London</div>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-4 max-w-lg mx-auto">This creates highly specific, low-competition search queries on Instagram and Google.</p>
+                </div>
+                
+                <div class="border-t border-b border-[#292929] py-8">
+                    <div class="flex items-center space-x-3 mb-4 justify-center">
+                        <div class="icon-container" id="targeting-icon-search"></div>
+                        <h3 class="text-xl font-bold text-white">Example Search Execution & Analysis</h3>
+                    </div>
+                    
+                    <div class="bg-[#000000] p-4 rounded-lg border border-[#4C96C7] max-w-xl mx-auto shadow-xl">
+                        <div class="flex items-center p-2 rounded-full bg-[#1A1A1A] mb-4 border border-[#292929]">
+                            <svg class="w-5 h-5 text-gray-500 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            <input type="text" value="Best Luxury Cosmetics New York" class="flex-grow bg-transparent text-white outline-none" readonly>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-2">Potential Search Results:</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center space-x-2 text-sm text-white">
+                                <span class="text-[#4C96C7]">→</span> 
+                                <span class="font-semibold">@NYC_Glow_Cosmetics</span> (Products look great, but poor *Reel editing* - **Client Target for Video Editor**)
+                            </li>
+                            <li class="flex items-center space-x-2 text-sm text-white">
+                                <span class="text-[#4C96C7]">→</span> 
+                                <span class="font-semibold">@The_London_Shoe_Box</span> (High traffic/followers, but *outdated profile photos* - **Client Target for Photographer**)
+                            </li>
+                             <li class="flex items-center space-x-2 text-sm text-white">
+                                <span class="text-[#4C96C7]">→</span> 
+                                <span class="font-semibold">@Miami_Fashion_Blog</span> (Great engagement, high following - **Referral Partner Opportunity**)
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="text-gray-400 text-sm mt-4 max-w-xl mx-auto">Filter accounts based on a clear gap in their marketing (e.g., poor photography, lack of engaging video content, weak bio).</p>
+                </div>
+
+                <!-- Step 4: Action Block -->
+                <div class="text-center pt-4">
+                    <div class="icon-container inline-block mb-3" id="targeting-icon-user-check"></div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Step 4: Audit & Outreach</h3>
+                    <p class="text-gray-400 max-w-xl mx-auto">Once you identify a clear marketing gap in these retail accounts, move to the **Proactive Outreach** section to pitch the irresistible **Free Audit** based on their specific need.</p>
+                </div>
+                
+            </div>
+        </section>
+
+
+        <section id="inbound" class="page-section hidden mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Inbound Magnetism: Let Clients Come to You</h2>
+                <p class="max-w-3xl mx-auto text-gray-400">Create systems that naturally attract and guide potential clients toward your DMs. Turn passive followers into warm leads.</p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center space-x-2 md:space-x-4 mb-8 p-1 bg-[#1A1A1A] rounded-full border border-[#292929]">
+                    <button class="tab-btn active w-full py-2 px-4 rounded-full font-medium" data-tab="content-funnels">Content Funnels</button>
+                    <button class="tab-btn w-full py-2 px-4 rounded-full font-medium" data-tab="story-mining">Story Mining</button>
+                    <button class="tab-btn w-full py-2 px-4 rounded-full font-medium" data-tab="leverage-reels">Live & Reels</button>
+                </div>
+                <div id="tab-content" class="card p-8">
+                    <div id="content-funnels" class="tab-pane">
+                        <h3 class="text-2xl font-bold mb-4 text-white">The Content Funnel Strategy</h3>
+                        <p class="text-gray-400 mb-4">Guide followers from awareness to action. Create content for different stages of the buyer's journey.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li><strong>Top of Funnel:</strong> Broad educational content (e.g., "5 Myths about [Your Niche]").</li>
+                            <li><strong>Middle of Funnel:</strong> Deeper dives and case studies (e.g., "How we helped a client achieve [Result]").</li>
+                            <li><strong>Bottom of Funnel:</strong> Direct call-to-action (e.g., "Ready for [Result]? DM me 'ACTION' to learn more.").</li>
+                        </ul>
+                    </div>
+                    <div id="story-mining" class="tab-pane hidden">
+                        <h3 class="text-2xl font-bold mb-4 text-white">Mine for Leads with Stories</h3>
+                        <p class="text-gray-400 mb-4">Stories are a goldmine for identifying interested prospects. Use interactive stickers to qualify your audience.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li><strong>Polls:</strong> Ask a direct question like, "Struggling with [pain point]?" Everyone who votes "Yes" is a warm lead.</li>
+                            <li><strong>Quizzes:</strong> Create a quiz around your expertise. Follow up with participants based on their answers.</li>
+                            <li><strong>Q&A Box:</strong> Prompt users to ask anything. Their questions reveal their biggest challenges, giving you a DM entry point.</li>
+                        </ul>
+                    </div>
+                    <div id="leverage-reels" class="tab-pane hidden">
+                        <h3 class="text-2xl font-bold mb-4 text-white">Leverage Reels & Instagram Live</h3>
+                        <p class="text-gray-400 mb-4">Video content builds the "know, like, and trust" factor faster than anything else. Use it to attract and convert.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li><strong>Problem-Solving Reels:</strong> Create short, impactful Reels that solve one specific problem. CTA to follow or DM for deeper solution.</li>
+                            <li><strong>Collaborative Lives:</strong> Go live with a non-competing business to expose you to a new pool of potential clients.</li>
+                            <li><strong>Live Q&A Sessions:</strong> Host a live session dedicated to answering pressing questions, positioning you as an authority.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="outreach" class="page-section hidden mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Proactive Outreach: High-Conversion DMs</h2>
+                <p class="max-w-3xl mx-auto text-gray-400">Build genuine connections with high-impact DMs. The process flow below emphasizes the irresistible **Free Audit** as your primary hook.</p>
+            </div>
+
+            <div class="flex items-center justify-center mb-12 flex-wrap">
+                <div class="process-step active card p-4 m-2 text-center" data-process="identify">
+                    <div class="icon-container mx-auto mb-2" id="icon-target"></div>
+                    <span class="font-bold text-white text-sm">1. Identify</span>
+                </div>
+                <div class="process-line w-12 hidden sm:block"></div>
+                <div class="process-step card p-4 m-2 text-center" data-process="engage">
+                    <div class="icon-container mx-auto mb-2" id="icon-handshake"></div>
+                    <span class="font-bold text-white text-sm">2. Engage</span>
+                </div>
+                <div class="process-line w-12 hidden sm:block"></div>
+                <div class="process-step card p-4 m-2 text-center" data-process="connect">
+                    <div class="icon-container mx-auto mb-2" id="icon-message"></div>
+                    <span class="font-bold text-white text-sm">3. Connect (Audit Hook)</span>
+                </div>
+                 <div class="process-line w-12 hidden sm:block"></div>
+                <div class="process-step card p-4 m-2 text-center" data-process="propose">
+                    <div class="icon-container mx-auto mb-2" id="icon-phone"></div>
+                    <span class="font-bold text-white text-sm">4. Propose (Report & Call)</span>
+                </div>
+            </div>
+            
+            <div id="process-content" class="max-w-4xl mx-auto card p-8">
+                <div id="identify-content" class="process-pane">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Techniques to Identify Ideal Clients</h3>
+                    <p class="text-gray-400 mb-4">Use the Geo-Targeting Strategy to find local businesses in need. Look for signs of high intent or obvious marketing gaps.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300">
+                        <li><strong>Geo-Targeting:</strong> Use the **Product + City** merge strategy to find local businesses.</li>
+                        <li><strong>Competitor's Engagement:</strong> Look at who is actively commenting on and engaging with your competitors' content.</li>
+                        <li><strong>Intent Signals:</strong> Target businesses announcing rebrands or struggling with low-quality marketing content.</li>
+                    </ul>
+                </div>
+                <div id="engage-content" class="process-pane hidden">
+                    <h3 class="text-2xl font-bold mb-4 text-white">The "Engage First" Method</h3>
+                    <p class="text-gray-400 mb-4">Warm up your prospects for 5-7 days before you DM. Be a familiar name, not a random stranger.</p>
+                     <ul class="list-disc list-inside space-y-2 text-gray-300">
+                        <li><strong>Genuine Interaction:</strong> Leave thoughtful, non-generic comments (5+ words) on their posts.</li>
+                        <li><strong>Story Replies:</strong> Replying to someone's Story is a direct, yet casual, way into their DMs.</li>
+                        <li><strong>Be a Helper:</strong> Provide genuinely helpful answers to questions you see them asking.</li>
+                    </ul>
+                </div>
+                <div id="connect-content" class="process-pane hidden">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Connecting: The Free Audit Hook</h3>
+                    <p class="text-gray-400 mb-4">Offer a **free 3-point audit** of their profile. This is an irresistible value proposition that demonstrates expertise and identifies their problem for them.</p>
+                     <ul class="list-disc list-inside space-y-2 text-gray-300">
+                        <li><strong>Voice DMs (Short Hook):</strong> Instead of text, use a 15-second voice note. Start with a hook, deliver the audit offer, and keep it brief. **Far better than text.**</li>
+                        <li><strong>Video DMs (Highest Conversion):** Record a 30-60 second personalized video addressing them by name and pointing out one *immediate* win they could implement. **Superior to Voice/Text.**</li>
+                        <li><strong>The Offer:</strong> "I noticed a specific bottleneck in your **[Strategy Area]**. I'd be happy to send you a quick **free 3-point audit** to identify the immediate fix."</li>
+                    </ul>
+                </div>
+                <div id="propose-content" class="process-pane hidden">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Proposing the Next Step (Report & Call)</h3>
+                    <p class="text-gray-400 mb-4">Deliver value instantly to transition the relationship from a lead to a client prospect.</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300">
+                        <li><strong>Deliver the Audit Report:</strong> Send a clean, simple, **one-page PDF/Doc** summarizing their current problem, the audit findings, and *your* solution (without giving away the "how").</li>
+                        <li><strong>The Transition:</strong> After they acknowledge the report, suggest a "quick 15-minute diagnostic call" to discuss the full strategy for implementing the solution.</li>
+                        <li><strong>No Pressure:</strong> Maintain a no-pressure tone. The audit has already established your authority.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                 <h3 class="text-2xl md:text-3xl font-bold text-white mb-4">Outreach Method Comparison</h3>
+                <p class="max-w-2xl mx-auto text-gray-400 mb-8">This chart visualizes the typical trade-off between the effort required for a method and its potential effectiveness in landing a client.</p>
+                <div class="chart-container">
+                    <canvas id="effectivenessChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        const ICONS = {
+            // Replaced emojis with minimalist outlined SVGs (Lucide style)
+            User: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
+            Key: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4"/><path d="m16 11-4-4"/><circle cx="12.5" cy="6.5" r="2.75"/><path d="M10 17H5v-5l-1-1v-2l1-1h5"/><path d="M14 17h5v-5l-1-1v-2l1-1h-5"/></svg>',
+            Lightbulb: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .6-1.7 1-2.5 0-2.5-2.5-4-3.5-4h-2"/><path d="M9 14c-.2-1-.6-1.7-1-2.5 0-2.5 2.5-4 3.5-4h2"/><path d="M10 18h4"/><path d="M12 21v-3"/><path d="M8 21h8"/><path d="M7 11.5L9 8h6l2 3.5"/><path d="M12 11V3"/></svg>',
+            Trophy: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a7 7 0 0 0 4 0"/><path d="M12 2v2"/><path d="M22 17a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h18a1 1 0 0 1 1 1z"/><path d="M7 14V7a5 5 0 0 1 10 0v7"/></svg>',
+            Target: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
+            Handshake: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 11.5V11a2 2 0 1 1 4 0v2.5"/><path d="M8 12.5V12a2 2 0 1 1 4 0v2.5"/><path d="M2 13h10"/><path d="M9 2v10h11v-5a3 3 0 0 0-3-3h-4"/><path d="M15 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/></svg>',
+            MessageSquare: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>',
+            Phone: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3.66a2 2 0 0 1-2.07 2.07A19.78 19.78 0 0 1 3.2 3.2C.5 10.36 10.36 18.5 3.2 22a2 2 0 0 1-2.07-2.07v-3.66a2 2 0 0 1 .4-1.28l.8-1.2a2 2 0 0 1 2.22-.54l3.14 1.25a2 2 0 0 0 2.2-.42l.55-.55a2 2 0 0 0 .42-2.2l-1.25-3.14a2 2 0 0 1 .54-2.22l1.2-.8a2 2 0 0 1 1.28-.4h3.66a2 2 0 0 1 2.07 2.07z"></path></svg>',
+            // New icons for Targeting Visuals
+            Location: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+            ArrowRight: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+            Search: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>',
+            UserCheck: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>'
+        };
+        
+        document.addEventListener('DOMContentLoaded', function () {
+            // Inject SVGs for Foundation and Outreach
+            document.getElementById('icon-user').innerHTML = ICONS.User;
+            document.getElementById('icon-key').innerHTML = ICONS.Key;
+            document.getElementById('icon-lightbulb').innerHTML = ICONS.Lightbulb;
+            document.getElementById('icon-trophy').innerHTML = ICONS.Trophy;
+            document.getElementById('icon-target').innerHTML = ICONS.Target;
+            document.getElementById('icon-handshake').innerHTML = ICONS.Handshake;
+            document.getElementById('icon-message').innerHTML = ICONS.MessageSquare;
+            document.getElementById('icon-phone').innerHTML = ICONS.Phone;
+
+            // Inject SVGs for Targeting Visuals
+            document.getElementById('targeting-icon-key').innerHTML = ICONS.Key;
+            document.getElementById('targeting-icon-location').innerHTML = ICONS.Location;
+            document.getElementById('targeting-icon-arrow').innerHTML = ICONS.ArrowRight;
+            document.getElementById('targeting-icon-search').innerHTML = ICONS.Search;
+            document.getElementById('targeting-icon-user-check').innerHTML = ICONS.UserCheck;
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pageSections = document.querySelectorAll('.page-section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function switchPage(targetId) {
+                pageSections.forEach(section => {
+                    section.classList.toggle('hidden', section.id !== targetId);
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.dataset.target === targetId);
+                });
+            }
+
+            // Initial view: Set "Targeting Strategy" as active initially
+            // Note: Keeping it on 'foundation' for default load, but if the user requested the update, they are likely viewing this page.
+            switchPage('foundation'); 
+            
+            // Allow clicking on nav links to change page
+            document.getElementById('nav-links').addEventListener('click', (e) => {
+                if (e.target.classList.contains('nav-link')) {
+                    switchPage(e.target.dataset.target);
+                }
+            });
+            
+             mobileMenu.addEventListener('click', (e) => {
+                if (e.target.classList.contains('nav-link')) {
+                    switchPage(e.target.dataset.target);
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    tabPanes.forEach(pane => {
+                        pane.classList.toggle('hidden', pane.id !== btn.dataset.tab);
+                    });
+                });
+            });
+
+            const processSteps = document.querySelectorAll('.process-step');
+            const processPanes = document.querySelectorAll('.process-pane');
+
+            processSteps.forEach(step => {
+                step.addEventListener('click', () => {
+                    processSteps.forEach(s => s.classList.remove('active'));
+                    step.classList.add('active');
+
+                    processPanes.forEach(pane => {
+                        pane.classList.toggle('hidden', pane.id !== `${step.dataset.process}-content`);
+                    });
+                });
+            });
+
+            const ctx = document.getElementById('effectivenessChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Cold DM (Text)', 'Warm DM (Text)', 'Voice DM (Hooked)', 'Video DM (Value-First)'],
+                    datasets: [{
+                        label: 'Effectiveness Score',
+                        data: [15, 55, 75, 95],
+                        backgroundColor: 'rgba(76, 150, 199, 0.7)',
+                        borderColor: '#4C96C7',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Effort Score',
+                        data: [15, 50, 70, 85],
+                        backgroundColor: 'rgba(200, 200, 200, 0.1)',
+                        borderColor: 'rgba(200, 200, 200, 0.5)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                           beginAtZero: true,
+                           max: 100,
+                           grid: { display: false },
+                           ticks: { color: '#FAFAFA' } 
+                        },
+                        y: {
+                           grid: { display: false },
+                           ticks: { color: '#FAFAFA' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#FAFAFA' }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x;
+                                    }
+                                    let description = '';
+                                     if(context.dataset.label === 'Effectiveness Score') {
+                                        if (context.label === 'Cold DM (Text)') description = ' (Low probability)';
+                                        if (context.label === 'Warm DM (Text)') description = ' (Medium response rate)';
+                                        if (context.label === 'Voice DM (Hooked)') description = ' (High engagement)';
+                                        if (context.label === 'Video DM (Value-First)') description = ' (Very high impact, builds trust)';
+                                    } else {
+                                        if (context.label === 'Cold DM (Text)') description = ' (Low effort)';
+                                        if (context.label === 'Warm DM (Text)') description = ' (Medium effort)';
+                                        if (context.label === 'Voice DM (Hooked)') description = ' (Medium-High effort, requires personalization)';
+                                        if (context.label === 'Video DM (Value-First)') description = ' (High effort, requires high personalization)';
+                                    }
+                                    return label + description;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
